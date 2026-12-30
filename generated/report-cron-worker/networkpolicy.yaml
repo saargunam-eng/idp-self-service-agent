@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: report-cron-worker
+  labels:
+    app.kubernetes.io/name: report-cron-worker
+    platform.enterprise.io/team: analytics
+    platform.enterprise.io/cost-center: CC-5520
+    platform.enterprise.io/tier: internal
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: report-cron-worker
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector: {}
+      ports:
+        - protocol: TCP
+          port: 8080

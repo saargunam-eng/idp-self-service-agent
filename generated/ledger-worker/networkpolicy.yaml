@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ledger-worker
+  labels:
+    app.kubernetes.io/name: ledger-worker
+    platform.enterprise.io/team: payments-core
+    platform.enterprise.io/cost-center: CC-8841
+    platform.enterprise.io/tier: regulated
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: ledger-worker
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector: {}
+      ports:
+        - protocol: TCP
+          port: 8080

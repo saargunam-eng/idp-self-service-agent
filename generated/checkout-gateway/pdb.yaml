@@ -1,0 +1,14 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: checkout-gateway
+  labels:
+    app.kubernetes.io/name: checkout-gateway
+    platform.enterprise.io/team: storefront
+    platform.enterprise.io/cost-center: CC-1042
+    platform.enterprise.io/tier: edge
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: checkout-gateway

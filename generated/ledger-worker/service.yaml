@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ledger-worker
+  labels:
+    app.kubernetes.io/name: ledger-worker
+    platform.enterprise.io/team: payments-core
+    platform.enterprise.io/cost-center: CC-8841
+    platform.enterprise.io/tier: regulated
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: ledger-worker
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP

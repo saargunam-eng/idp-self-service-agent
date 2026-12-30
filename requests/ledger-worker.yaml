@@ -1,0 +1,12 @@
+apiVersion: platform.enterprise.io/v1alpha1
+kind: ServiceRequest
+metadata:
+  name: ledger-worker
+  team: payments-core
+  costCenter: CC-8841
+spec:
+  tier: regulated
+  image: nginxinc/nginx-unprivileged:1.27-alpine
+  replicas: 2
+  port: 8080
+  publicIngress: false

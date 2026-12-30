@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout-gateway
+  labels:
+    app.kubernetes.io/name: checkout-gateway
+    platform.enterprise.io/team: storefront
+    platform.enterprise.io/cost-center: CC-1042
+    platform.enterprise.io/tier: edge
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: checkout-gateway
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP

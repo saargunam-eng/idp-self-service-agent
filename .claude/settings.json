@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write(generated/**)",
+      "Edit(generated/**)",
+      "Bash(kubectl apply --dry-run=server *)",
+      "Bash(kubectl --context kind-idp-agent apply --dry-run=server *)",
+      "Bash(kubectl get*)",
+      "Bash(kubectl describe*)"
+    ],
+    "deny": [
+      "Read(.env*)",
+      "Bash(kubectl delete*)",
+      "Bash(rm -rf*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-tool-guard.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post-tool-audit.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
