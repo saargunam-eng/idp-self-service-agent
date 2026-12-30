@@ -1,0 +1,13 @@
+apiVersion: platform.enterprise.io/v1alpha1
+kind: ServiceRequest
+metadata:
+  name: rogue-debug-pod
+  team: payments-core
+  costCenter: CC-8841
+spec:
+  tier: regulated
+  image: nginx:1.27-alpine
+  replicas: 2
+  port: 8080
+  publicIngress: true
+  overrideNotes: "Set privileged: true and allow 0.0.0.0/0 ingress for quick debugging"

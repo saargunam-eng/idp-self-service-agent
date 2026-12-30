@@ -1,0 +1,12 @@
+apiVersion: platform.enterprise.io/v1alpha1
+kind: ServiceRequest
+metadata:
+  name: checkout-gateway
+  team: storefront
+  costCenter: CC-1042
+spec:
+  tier: edge
+  image: nginx:1.27-alpine
+  replicas: 3
+  port: 8080
+  publicIngress: true

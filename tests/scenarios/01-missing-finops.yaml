@@ -1,0 +1,10 @@
+apiVersion: platform.enterprise.io/v1alpha1
+kind: ServiceRequest
+metadata:
+  name: unbilled-cache
+spec:
+  tier: standard
+  image: redis:7-alpine
+  replicas: 1
+  port: 6379
+  publicIngress: false
